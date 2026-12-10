@@ -6,7 +6,7 @@ from typing import Optional
 import typer
 from fastcs.connections import IPConnectionSettings
 from fastcs.launch import FastCS
-from fastcs.transports.epics import EpicsIOCOptions
+from fastcs.transports.epics import EpicsCAOptions
 from fastcs.transports.epics.ca.transport import EpicsCATransport
 from fastcs.transports.epics.options import EpicsGUIOptions
 
@@ -43,7 +43,7 @@ def main(
 
 @app.command()
 def ioc(pv_prefix: str = typer.Argument()):
-    ui_path = OPI_PATH if OPI_PATH.is_dir() else Path.cwd()
+    ui_path = OPI_PATH if OPI_PATH.is_dir() else Path.cwd() / "opi"
 
     connection_settings = IPConnectionSettings("192.168.1.6", 7004)
     # Create a controller instance
@@ -51,12 +51,13 @@ def ioc(pv_prefix: str = typer.Argument()):
 
     # IOC options
     options = EpicsCATransport(
-        epicsca=EpicsIOCOptions(pv_prefix=pv_prefix),
+        epicsca=EpicsCAOptions(),
         gui=EpicsGUIOptions(
-            output_path=ui_path / "wpi_micro4.bob", title=f"WPI-MICRO4 - {pv_prefix}"
+            output_dir=ui_path,
+            title=f"WPI-MICRO4 - {pv_prefix}",
         ),
     )
-
+    controller.set_path([pv_prefix])
     # ...and pass them both to FastCS
     launcher = FastCS(controller, [options])
     # launcher.create_docs()
