@@ -5,8 +5,11 @@ from typing import TypeVar
 from fastcs.attributes import AttributeIO, AttributeIORef, AttrR
 from fastcs.connections import (
     IPConnection,
+    IPConnectionSettings,
 )
 from fastcs.util import ONCE
+
+from fastcs_wpi_micro4.wpi_micro4_link import query_on_line
 
 NumberT = TypeVar("NumberT", int, float, str)
 
@@ -20,19 +23,29 @@ class WpiMicro4ControllerQueryIORef(AttributeIORef):
 
 
 class WpiMicro4ControllerQueryIO(AttributeIO[NumberT, WpiMicro4ControllerQueryIORef]):
-    def __init__(self, connection: IPConnection, lock: asyncio.Lock):
+    def __init__(
+        self,
+        connection: IPConnection,
+        lock: asyncio.Lock,
+        settings: IPConnectionSettings,
+    ):
         super().__init__()
 
         self._connection = connection
+        self._settings = settings  # used to reconnect after a timeout
         # Shared by all IOs: held for a whole "select line + query" exchange
         self._lock = lock
 
     async def update(self, attr: AttrR[NumberT, WpiMicro4ControllerQueryIORef]) -> None:
-        line_command = f"L{attr.io_ref.line_num};"
         query = f"?{attr.io_ref.name}"
-        async with self._lock:
-            await self._connection.send_query(f"{line_command}\n")
-            response = await self._connection.send_query(f"{query}\n")
+        try:
+            async with self._lock:
+                response = await query_on_line(
+                    self._connection, self._settings, attr.io_ref.line_num, query
+                )
+        except TimeoutError as e:
+            print(f"error: {e}")
+            return
         value = response.strip(query + "; \n")
 
         await attr.update(attr.dtype(value))

@@ -11,6 +11,12 @@ from fastcs.connections.ip_connection import IPConnectionSettings
 from fastcs.util import ONCE
 
 from fastcs_wpi_micro4.wpi_micro4_enums import parse_setting
+from fastcs_wpi_micro4.wpi_micro4_link import (
+    query_on_line,
+    reconnect,
+    send_query,
+    write_in_background,
+)
 
 NumberT = TypeVar("NumberT", int, float, str)
 
@@ -27,14 +33,29 @@ class WpiMicro4ControllerCommandSettingIORef(AttributeIORef):
 class WpiMicro4ControllerCommandSettingIO(
     AttributeIO[NumberT, WpiMicro4ControllerCommandSettingIORef]
 ):
-    def __init__(self, connection: IPConnection, lock: asyncio.Lock):
+    def __init__(
+        self,
+        connection: IPConnection,
+        lock: asyncio.Lock,
+        settings: IPConnectionSettings,
+    ):
         super().__init__()
 
         self._connection = connection
+        self._settings = settings  # used to reconnect after an error
         # Shared by all IOs: held for a whole "select line + command" exchange
         self._lock = lock
 
     async def send(
+        self,
+        attr: AttrW[NumberT, WpiMicro4ControllerCommandSettingIORef],
+        value: NumberT,
+    ) -> None:
+        # Return at once so the setpoint PV updates without flicker,
+        # see write_in_background
+        write_in_background(self._send(attr, value), f"{attr.io_ref} = {value!r}")
+
+    async def _send(
         self,
         attr: AttrW[NumberT, WpiMicro4ControllerCommandSettingIORef],
         value: NumberT,
@@ -44,8 +65,8 @@ class WpiMicro4ControllerCommandSettingIO(
         command = f"{char};"
         async with self._lock:
             try:
-                await self._connection.send_query(f"{line_command}\n")
-                r = await self._connection.send_query(f"{command}\n")
+                await send_query(self._connection, f"{line_command}\n")
+                r = await send_query(self._connection, f"{command}\n")
             except Exception as e:
                 print(f"error: new line query - {e}")
                 await self._reconnect()
@@ -59,21 +80,20 @@ class WpiMicro4ControllerCommandSettingIO(
                 print(f"unexpected reply to {command} : {r!r}")
 
     async def _reconnect(self) -> None:
-        # The pump accepts only one client: close the old socket first
-        try:
-            await self._connection.close()
-        except Exception:
-            pass
-        await self._connection.connect(IPConnectionSettings("192.168.1.6", 7004))
+        await reconnect(self._connection, self._settings)
 
     async def update(
         self, attr: AttrR[NumberT, WpiMicro4ControllerCommandSettingIORef]
     ) -> None:
-        line_command = f"L{attr.io_ref.line_num};"
         query = f"?{attr.io_ref.name}"
-        async with self._lock:
-            await self._connection.send_query(f"{line_command}\n")
-            response = await self._connection.send_query(f"{query}\n")
+        try:
+            async with self._lock:
+                response = await query_on_line(
+                    self._connection, self._settings, attr.io_ref.line_num, query
+                )
+        except TimeoutError as e:
+            print(f"error: {e}")
+            return
         value = response.strip(query + "; \n")
 
         try:

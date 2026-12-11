@@ -11,6 +11,12 @@ from fastcs.connections import (
 from fastcs.util import ONCE
 
 from fastcs_wpi_micro4.wpi_micro4_enums import parse_setting
+from fastcs_wpi_micro4.wpi_micro4_link import (
+    query_on_line,
+    reconnect,
+    send_query,
+    write_in_background,
+)
 
 NumberT = TypeVar("NumberT", int, float, str)
 
@@ -31,20 +37,21 @@ class WpiMicro4ControllerValueSettingIORef(AttributeIORef):
 class WpiMicro4ControllerValueSettingIO(
     AttributeIO[NumberT, WpiMicro4ControllerValueSettingIORef]
 ):
-    def __init__(self, connection: IPConnection, lock: asyncio.Lock):
+    def __init__(
+        self,
+        connection: IPConnection,
+        lock: asyncio.Lock,
+        settings: IPConnectionSettings,
+    ):
         super().__init__()
 
         self._connection = connection
+        self._settings = settings  # used to reconnect after an error
         # Shared by all IOs: held for a whole "select line + command" exchange
         self._lock = lock
 
     async def _reconnect(self) -> None:
-        # The pump accepts only one client: close the old socket first
-        try:
-            await self._connection.close()
-        except Exception:
-            pass
-        await self._connection.connect(IPConnectionSettings("192.168.1.6", 7004))
+        await reconnect(self._connection, self._settings)
         await asyncio.sleep(3)
 
     async def task(self, ch):
@@ -57,6 +64,13 @@ class WpiMicro4ControllerValueSettingIO(
             await self._reconnect()
 
     async def send(
+        self, attr: AttrW[NumberT, WpiMicro4ControllerValueSettingIORef], value: NumberT
+    ) -> None:
+        # Return at once so the setpoint PV updates without flicker,
+        # see write_in_background
+        write_in_background(self._send(attr, value), f"{attr.io_ref} = {value!r}")
+
+    async def _send(
         self, attr: AttrW[NumberT, WpiMicro4ControllerValueSettingIORef], value: NumberT
     ) -> None:
         line_command = f"L{attr.io_ref.line_num};"
@@ -76,7 +90,7 @@ class WpiMicro4ControllerValueSettingIO(
 
         async with self._lock:
             try:
-                await self._connection.send_query(f"{line_command}\n")
+                await send_query(self._connection, f"{line_command}\n")
             except Exception as e:
                 print(f"error: LINE query - {e}")
                 await self._reconnect()
@@ -84,7 +98,7 @@ class WpiMicro4ControllerValueSettingIO(
             for ch in list_of_chars:
                 await self.task(ch)
             try:
-                resp = await self._connection.send_query("\n")
+                resp = await send_query(self._connection, "\n")
             except Exception as e:
                 print(f"error: new line query - {e}")
                 await self._reconnect()
@@ -107,11 +121,15 @@ class WpiMicro4ControllerValueSettingIO(
     async def update(
         self, attr: AttrR[NumberT, WpiMicro4ControllerValueSettingIORef]
     ) -> None:
-        line_command = f"L{attr.io_ref.line_num};"
         query = f"?{attr.io_ref.query}"
-        async with self._lock:
-            await self._connection.send_query(f"{line_command}\n")
-            response = await self._connection.send_query(f"{query}\n")
+        try:
+            async with self._lock:
+                response = await query_on_line(
+                    self._connection, self._settings, attr.io_ref.line_num, query
+                )
+        except TimeoutError as e:
+            print(f"error: {e}")
+            return
         value = response.strip(query + "; \n")
 
         try:

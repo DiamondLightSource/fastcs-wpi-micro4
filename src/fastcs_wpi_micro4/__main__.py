@@ -18,6 +18,8 @@ __all__ = ["main"]
 app = typer.Typer()
 
 OPI_PATH = Path("/epics/opi")
+DEFAULT_IP = "192.168.1.6"
+DEFAULT_PORT = 7004
 
 
 def version_callback(value: bool):
@@ -42,10 +44,14 @@ def main(
 
 
 @app.command()
-def ioc(pv_prefix: str = typer.Argument()):
+def ioc(
+    pv_prefix: str = typer.Argument(),
+    ip: str = typer.Option(DEFAULT_IP, help="IP address of the Micro4 pump"),
+    port: int = typer.Option(DEFAULT_PORT, help="TCP port of the Micro4 pump"),
+):
     ui_path = OPI_PATH if OPI_PATH.is_dir() else Path.cwd() / "opi"
 
-    connection_settings = IPConnectionSettings("192.168.1.6", 7004)
+    connection_settings = IPConnectionSettings(ip, port)
     # Create a controller instance
     controller = WpiMicro4Controller(connection_settings)
 

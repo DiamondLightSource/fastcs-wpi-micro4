@@ -29,6 +29,7 @@ from fastcs_wpi_micro4.wpi_micro4_enums import (
     RateUnits,
     SyringeType,
 )
+from fastcs_wpi_micro4.wpi_micro4_link import connect
 
 POLL_PERIOD = 1.0  # seconds between pump state reads while a line runs
 
@@ -41,9 +42,13 @@ class WpiMicro4Controller(Controller):
         # One exchange with the pump at a time, so a background read can never
         # get between selecting a line and the command meant for that line
         lock = asyncio.Lock()
-        self._value_io = WpiMicro4ControllerValueSettingIO(self.connection, lock)
-        self._command_io = WpiMicro4ControllerCommandSettingIO(self.connection, lock)
-        self._query_io = WpiMicro4ControllerQueryIO(self.connection, lock)
+        self._value_io = WpiMicro4ControllerValueSettingIO(
+            self.connection, lock, settings
+        )
+        self._command_io = WpiMicro4ControllerCommandSettingIO(
+            self.connection, lock, settings
+        )
+        self._query_io = WpiMicro4ControllerQueryIO(self.connection, lock, settings)
         super().__init__(ios=[self._value_io, self._command_io, self._query_io])
         self._watcher: asyncio.Task | None = None
 
@@ -105,7 +110,7 @@ class WpiMicro4Controller(Controller):
                 return
 
     async def connect(self):
-        await self.connection.connect(self._ip_settings)
+        await connect(self.connection, self._ip_settings)
 
     def creat_setting_attributes(self):
         float_atrr_names_commands = ["volume_l", "volume_counter_l", "delivery_rate_l"]
@@ -136,7 +141,7 @@ class WpiMicro4Controller(Controller):
             "step_rate_l",
             "number_of_steps_l",
         ]
-        float_queries_only = ["X", "T", "P"]
+        float_queries_only = ["X", "P", "T"]  # ?P = nL/step, ?T = steps taken
         for line in range(4):
             group = f"Line{line + 1}"
             for j in range(len(float_atrr_names_commands)):
