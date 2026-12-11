@@ -5,15 +5,33 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "WPI Micro IOC",
+            "name": "WPI Micro4 USB IOC",
             "type": "debugpy",
             "request": "launch",
             "module": "fastcs_wpi_micro4",
             "justMyCode": false,
             "console": "integratedTerminal",
             "args": [
-                "ioc",
-                "LAB30-MICRO4",
+                "usb-ioc",
+                "me18x-ea-spump-01:usb",
+                "--device",
+                "/dev/ttyUSB0",
+            ]
+        },
+        {
+            "name": "WPI Micro4 serial IOC",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "fastcs_wpi_micro4",
+            "justMyCode": false,
+            "console": "integratedTerminal",
+            "args": [
+                "serial-ioc",
+                "me18x-ea-spump-01:serial",
+                "--ip",
+                "192.168.1.6",
+                "--port",
+                "7004",
             ]
         },
         {

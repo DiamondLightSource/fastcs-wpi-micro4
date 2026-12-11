@@ -1,6 +1,6 @@
 import asyncio
 from dataclasses import KW_ONLY, dataclass
-from typing import TypeVar
+from typing import Any
 
 from fastcs.attributes import AttributeIO, AttributeIORef, AttrR
 from fastcs.connections import (
@@ -9,9 +9,9 @@ from fastcs.connections import (
 )
 from fastcs.util import ONCE
 
-from fastcs_wpi_micro4.wpi_micro4_link import query_on_line
+from fastcs_wpi_micro4.serial_pump.connection import query_on_line
 
-NumberT = TypeVar("NumberT", int, float, str)
+NumberT = Any  # float or an enum, depending on the attribute
 
 
 @dataclass

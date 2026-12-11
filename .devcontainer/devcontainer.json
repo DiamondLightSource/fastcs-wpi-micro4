@@ -37,8 +37,15 @@
         // Allow the container to access the host X11 display and EPICS CA
         "--network=host",
         // Make sure SELinux does not disable with access to host filesystems like tmp
-        "--security-opt=label=disable"
+        "--security-opt=label=disable",
+        "--group-add=keep-groups"
     ],
+    // USB pump: uncomment to pass its USB-serial adapter into the devcontainer.
+    // Left commented out because the devcontainer will not start on a machine
+    // where this adapter is not plugged in (e.g. when working on the serial pump).
+    // "mounts": [
+    //     "source=/dev/serial/by-id/usb-FTDI_FT232R_USB_UART_A10Q2NG8-if00-port0,target=/dev/ttyUSB0,type=bind"
+    // ],
     // Mount the parent as /workspaces so we can pip install peers as editable
     "workspaceMount": "source=${localWorkspaceFolder}/..,target=/workspaces,type=bind",
     // After the container is created, install the python project in editable form

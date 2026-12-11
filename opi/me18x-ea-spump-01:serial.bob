@@ -1,0 +1,3388 @@
+<display version="2.0.0">
+  <name>WPI-MICRO4 serial - me18x-ea-spump-01:serial</name>
+  <x>0</x>
+  <y use_class="true">0</y>
+  <width>907</width>
+  <height>802</height>
+  <background_color>
+    <color red="245" green="247" blue="250">
+    </color>
+  </background_color>
+  <grid_step_x>4</grid_step_x>
+  <grid_step_y>4</grid_step_y>
+  <widget type="label" version="2.0.0">
+    <name>Title</name>
+    <class>TITLE</class>
+    <text>WPI-MICRO4 serial - me18x-ea-spump-01:serial</text>
+    <x use_class="true">0</x>
+    <y use_class="true">0</y>
+    <width>907</width>
+    <height>25</height>
+    <font use_class="true">
+      <font name="Header 1" family="Liberation Sans" style="BOLD" size="22.0">
+      </font>
+    </font>
+    <foreground_color use_class="true">
+      <color name="Text" red="0" green="0" blue="0">
+      </color>
+    </foreground_color>
+    <transparent use_class="true">true</transparent>
+    <horizontal_alignment>1</horizontal_alignment>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>Line 1</name>
+    <x>5</x>
+    <y>30</y>
+    <width>446</width>
+    <height>381</height>
+    <font>
+      <font family="Cantarell" style="REGULAR" size="16.0">
+      </font>
+    </font>
+    <background_color>
+      <color red="246" green="247" blue="249">
+      </color>
+    </background_color>
+    <transparent>true</transparent>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Volume L1</text>
+      <x>0</x>
+      <y>0</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Volume L1 - No description provided</tooltip>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>TextEntry</name>
+      <pv_name>me18x-ea-spump-01:serial:VolumeL1</pv_name>
+      <x>205</x>
+      <y>0</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <precision>2</precision>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:VolumeL1_RBV</pv_name>
+      <x>310</x>
+      <y>0</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <precision>2</precision>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Volume Counter L1</text>
+      <x>0</x>
+      <y>25</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Volume Counter L1 - No description provided</tooltip>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>TextEntry</name>
+      <pv_name>me18x-ea-spump-01:serial:VolumeCounterL1</pv_name>
+      <x>205</x>
+      <y>25</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <precision>2</precision>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:VolumeCounterL1_RBV</pv_name>
+      <x>310</x>
+      <y>25</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <precision>2</precision>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Delivery Rate L1</text>
+      <x>0</x>
+      <y>50</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Delivery Rate L1 - No description provided</tooltip>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>TextEntry</name>
+      <pv_name>me18x-ea-spump-01:serial:DeliveryRateL1</pv_name>
+      <x>205</x>
+      <y>50</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <precision>2</precision>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:DeliveryRateL1_RBV</pv_name>
+      <x>310</x>
+      <y>50</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <precision>2</precision>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Mode L1</text>
+      <x>0</x>
+      <y>75</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Mode L1 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:ModeL1</pv_name>
+      <x>205</x>
+      <y>75</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>NotGrouped</item>
+        <item>Grouped</item>
+        <item>Disabled</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:ModeL1_RBV</pv_name>
+      <x>310</x>
+      <y>75</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Pump Direction L1</text>
+      <x>0</x>
+      <y>100</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Pump Direction L1 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:PumpDirectionL1</pv_name>
+      <x>205</x>
+      <y>100</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>Infuse</item>
+        <item>Withdraw</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:PumpDirectionL1_RBV</pv_name>
+      <x>310</x>
+      <y>100</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Rate Units L1</text>
+      <x>0</x>
+      <y>125</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Rate Units L1 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:RateUnitsL1</pv_name>
+      <x>205</x>
+      <y>125</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>PerSecond</item>
+        <item>PerMinute</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:RateUnitsL1_RBV</pv_name>
+      <x>310</x>
+      <y>125</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Pump State L1</text>
+      <x>0</x>
+      <y>150</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Pump State L1 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:PumpStateL1</pv_name>
+      <x>205</x>
+      <y>150</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>Run</item>
+        <item>Halt</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:PumpStateL1_RBV</pv_name>
+      <x>310</x>
+      <y>150</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Beeper L1</text>
+      <x>0</x>
+      <y>175</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Beeper L1 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:BeeperL1</pv_name>
+      <x>205</x>
+      <y>175</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>On</item>
+        <item>Off</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:BeeperL1_RBV</pv_name>
+      <x>310</x>
+      <y>175</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Hold Toggle L1</text>
+      <x>0</x>
+      <y>200</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Hold Toggle L1 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:HoldToggleL1</pv_name>
+      <x>205</x>
+      <y>200</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>Hold</item>
+        <item>Toggle</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:HoldToggleL1_RBV</pv_name>
+      <x>310</x>
+      <y>200</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Microstepping On L1</text>
+      <x>0</x>
+      <y>225</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Microstepping On L1 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:MicrosteppingOnL1</pv_name>
+      <x>205</x>
+      <y>225</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>On</item>
+        <item>Off</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:MicrosteppingOnL1_RBV</pv_name>
+      <x>310</x>
+      <y>225</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Maximum Rate L1</text>
+      <x>0</x>
+      <y>250</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Maximum Rate L1 - No description provided</tooltip>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:MaximumRateL1</pv_name>
+      <x>205</x>
+      <y>250</y>
+      <width>205</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <precision>2</precision>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Step Rate L1</text>
+      <x>0</x>
+      <y>275</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Step Rate L1 - No description provided</tooltip>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:StepRateL1</pv_name>
+      <x>205</x>
+      <y>275</y>
+      <width>205</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <precision>2</precision>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Number Of Steps L1</text>
+      <x>0</x>
+      <y>300</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Number Of Steps L1 - No description provided</tooltip>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:NumberOfStepsL1</pv_name>
+      <x>205</x>
+      <y>300</y>
+      <width>205</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <precision>2</precision>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Type L1</text>
+      <x>0</x>
+      <y>325</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Type L1 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:TypeL1</pv_name>
+      <x>205</x>
+      <y>325</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:TypeL1_RBV</pv_name>
+      <x>310</x>
+      <y>325</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>Line 2</name>
+    <x>5</x>
+    <y>416</y>
+    <width>446</width>
+    <height>381</height>
+    <font>
+      <font family="Cantarell" style="REGULAR" size="16.0">
+      </font>
+    </font>
+    <background_color>
+      <color red="246" green="247" blue="249">
+      </color>
+    </background_color>
+    <transparent>true</transparent>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Volume L2</text>
+      <x>0</x>
+      <y>0</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Volume L2 - No description provided</tooltip>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>TextEntry</name>
+      <pv_name>me18x-ea-spump-01:serial:VolumeL2</pv_name>
+      <x>205</x>
+      <y>0</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <precision>2</precision>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:VolumeL2_RBV</pv_name>
+      <x>310</x>
+      <y>0</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <precision>2</precision>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Volume Counter L2</text>
+      <x>0</x>
+      <y>25</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Volume Counter L2 - No description provided</tooltip>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>TextEntry</name>
+      <pv_name>me18x-ea-spump-01:serial:VolumeCounterL2</pv_name>
+      <x>205</x>
+      <y>25</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <precision>2</precision>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:VolumeCounterL2_RBV</pv_name>
+      <x>310</x>
+      <y>25</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <precision>2</precision>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Delivery Rate L2</text>
+      <x>0</x>
+      <y>50</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Delivery Rate L2 - No description provided</tooltip>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>TextEntry</name>
+      <pv_name>me18x-ea-spump-01:serial:DeliveryRateL2</pv_name>
+      <x>205</x>
+      <y>50</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <precision>2</precision>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:DeliveryRateL2_RBV</pv_name>
+      <x>310</x>
+      <y>50</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <precision>2</precision>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Mode L2</text>
+      <x>0</x>
+      <y>75</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Mode L2 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:ModeL2</pv_name>
+      <x>205</x>
+      <y>75</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>NotGrouped</item>
+        <item>Grouped</item>
+        <item>Disabled</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:ModeL2_RBV</pv_name>
+      <x>310</x>
+      <y>75</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Pump Direction L2</text>
+      <x>0</x>
+      <y>100</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Pump Direction L2 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:PumpDirectionL2</pv_name>
+      <x>205</x>
+      <y>100</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>Infuse</item>
+        <item>Withdraw</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:PumpDirectionL2_RBV</pv_name>
+      <x>310</x>
+      <y>100</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Rate Units L2</text>
+      <x>0</x>
+      <y>125</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Rate Units L2 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:RateUnitsL2</pv_name>
+      <x>205</x>
+      <y>125</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>PerSecond</item>
+        <item>PerMinute</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:RateUnitsL2_RBV</pv_name>
+      <x>310</x>
+      <y>125</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Pump State L2</text>
+      <x>0</x>
+      <y>150</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Pump State L2 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:PumpStateL2</pv_name>
+      <x>205</x>
+      <y>150</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>Run</item>
+        <item>Halt</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:PumpStateL2_RBV</pv_name>
+      <x>310</x>
+      <y>150</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Beeper L2</text>
+      <x>0</x>
+      <y>175</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Beeper L2 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:BeeperL2</pv_name>
+      <x>205</x>
+      <y>175</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>On</item>
+        <item>Off</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:BeeperL2_RBV</pv_name>
+      <x>310</x>
+      <y>175</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Hold Toggle L2</text>
+      <x>0</x>
+      <y>200</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Hold Toggle L2 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:HoldToggleL2</pv_name>
+      <x>205</x>
+      <y>200</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>Hold</item>
+        <item>Toggle</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:HoldToggleL2_RBV</pv_name>
+      <x>310</x>
+      <y>200</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Microstepping On L2</text>
+      <x>0</x>
+      <y>225</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Microstepping On L2 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:MicrosteppingOnL2</pv_name>
+      <x>205</x>
+      <y>225</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>On</item>
+        <item>Off</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:MicrosteppingOnL2_RBV</pv_name>
+      <x>310</x>
+      <y>225</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Maximum Rate L2</text>
+      <x>0</x>
+      <y>250</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Maximum Rate L2 - No description provided</tooltip>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:MaximumRateL2</pv_name>
+      <x>205</x>
+      <y>250</y>
+      <width>205</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <precision>2</precision>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Step Rate L2</text>
+      <x>0</x>
+      <y>275</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Step Rate L2 - No description provided</tooltip>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:StepRateL2</pv_name>
+      <x>205</x>
+      <y>275</y>
+      <width>205</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <precision>2</precision>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Number Of Steps L2</text>
+      <x>0</x>
+      <y>300</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Number Of Steps L2 - No description provided</tooltip>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:NumberOfStepsL2</pv_name>
+      <x>205</x>
+      <y>300</y>
+      <width>205</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <precision>2</precision>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Type L2</text>
+      <x>0</x>
+      <y>325</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Type L2 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:TypeL2</pv_name>
+      <x>205</x>
+      <y>325</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:TypeL2_RBV</pv_name>
+      <x>310</x>
+      <y>325</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>Line 3</name>
+    <x>456</x>
+    <y>30</y>
+    <width>446</width>
+    <height>381</height>
+    <font>
+      <font family="Cantarell" style="REGULAR" size="16.0">
+      </font>
+    </font>
+    <background_color>
+      <color red="246" green="247" blue="249">
+      </color>
+    </background_color>
+    <transparent>true</transparent>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Volume L3</text>
+      <x>0</x>
+      <y>0</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Volume L3 - No description provided</tooltip>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>TextEntry</name>
+      <pv_name>me18x-ea-spump-01:serial:VolumeL3</pv_name>
+      <x>205</x>
+      <y>0</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <precision>2</precision>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:VolumeL3_RBV</pv_name>
+      <x>310</x>
+      <y>0</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <precision>2</precision>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Volume Counter L3</text>
+      <x>0</x>
+      <y>25</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Volume Counter L3 - No description provided</tooltip>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>TextEntry</name>
+      <pv_name>me18x-ea-spump-01:serial:VolumeCounterL3</pv_name>
+      <x>205</x>
+      <y>25</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <precision>2</precision>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:VolumeCounterL3_RBV</pv_name>
+      <x>310</x>
+      <y>25</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <precision>2</precision>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Delivery Rate L3</text>
+      <x>0</x>
+      <y>50</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Delivery Rate L3 - No description provided</tooltip>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>TextEntry</name>
+      <pv_name>me18x-ea-spump-01:serial:DeliveryRateL3</pv_name>
+      <x>205</x>
+      <y>50</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <precision>2</precision>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:DeliveryRateL3_RBV</pv_name>
+      <x>310</x>
+      <y>50</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <precision>2</precision>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Mode L3</text>
+      <x>0</x>
+      <y>75</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Mode L3 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:ModeL3</pv_name>
+      <x>205</x>
+      <y>75</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>NotGrouped</item>
+        <item>Grouped</item>
+        <item>Disabled</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:ModeL3_RBV</pv_name>
+      <x>310</x>
+      <y>75</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Pump Direction L3</text>
+      <x>0</x>
+      <y>100</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Pump Direction L3 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:PumpDirectionL3</pv_name>
+      <x>205</x>
+      <y>100</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>Infuse</item>
+        <item>Withdraw</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:PumpDirectionL3_RBV</pv_name>
+      <x>310</x>
+      <y>100</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Rate Units L3</text>
+      <x>0</x>
+      <y>125</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Rate Units L3 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:RateUnitsL3</pv_name>
+      <x>205</x>
+      <y>125</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>PerSecond</item>
+        <item>PerMinute</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:RateUnitsL3_RBV</pv_name>
+      <x>310</x>
+      <y>125</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Pump State L3</text>
+      <x>0</x>
+      <y>150</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Pump State L3 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:PumpStateL3</pv_name>
+      <x>205</x>
+      <y>150</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>Run</item>
+        <item>Halt</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:PumpStateL3_RBV</pv_name>
+      <x>310</x>
+      <y>150</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Beeper L3</text>
+      <x>0</x>
+      <y>175</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Beeper L3 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:BeeperL3</pv_name>
+      <x>205</x>
+      <y>175</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>On</item>
+        <item>Off</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:BeeperL3_RBV</pv_name>
+      <x>310</x>
+      <y>175</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Hold Toggle L3</text>
+      <x>0</x>
+      <y>200</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Hold Toggle L3 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:HoldToggleL3</pv_name>
+      <x>205</x>
+      <y>200</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>Hold</item>
+        <item>Toggle</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:HoldToggleL3_RBV</pv_name>
+      <x>310</x>
+      <y>200</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Microstepping On L3</text>
+      <x>0</x>
+      <y>225</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Microstepping On L3 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:MicrosteppingOnL3</pv_name>
+      <x>205</x>
+      <y>225</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>On</item>
+        <item>Off</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:MicrosteppingOnL3_RBV</pv_name>
+      <x>310</x>
+      <y>225</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Maximum Rate L3</text>
+      <x>0</x>
+      <y>250</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Maximum Rate L3 - No description provided</tooltip>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:MaximumRateL3</pv_name>
+      <x>205</x>
+      <y>250</y>
+      <width>205</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <precision>2</precision>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Step Rate L3</text>
+      <x>0</x>
+      <y>275</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Step Rate L3 - No description provided</tooltip>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:StepRateL3</pv_name>
+      <x>205</x>
+      <y>275</y>
+      <width>205</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <precision>2</precision>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Number Of Steps L3</text>
+      <x>0</x>
+      <y>300</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Number Of Steps L3 - No description provided</tooltip>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:NumberOfStepsL3</pv_name>
+      <x>205</x>
+      <y>300</y>
+      <width>205</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <precision>2</precision>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Type L3</text>
+      <x>0</x>
+      <y>325</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Type L3 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:TypeL3</pv_name>
+      <x>205</x>
+      <y>325</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:TypeL3_RBV</pv_name>
+      <x>310</x>
+      <y>325</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+  </widget>
+  <widget type="group" version="3.0.0">
+    <name>Line 4</name>
+    <x>456</x>
+    <y>416</y>
+    <width>446</width>
+    <height>381</height>
+    <font>
+      <font family="Cantarell" style="REGULAR" size="16.0">
+      </font>
+    </font>
+    <background_color>
+      <color red="246" green="247" blue="249">
+      </color>
+    </background_color>
+    <transparent>true</transparent>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Volume L4</text>
+      <x>0</x>
+      <y>0</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Volume L4 - No description provided</tooltip>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>TextEntry</name>
+      <pv_name>me18x-ea-spump-01:serial:VolumeL4</pv_name>
+      <x>205</x>
+      <y>0</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <precision>2</precision>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:VolumeL4_RBV</pv_name>
+      <x>310</x>
+      <y>0</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <precision>2</precision>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Volume Counter L4</text>
+      <x>0</x>
+      <y>25</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Volume Counter L4 - No description provided</tooltip>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>TextEntry</name>
+      <pv_name>me18x-ea-spump-01:serial:VolumeCounterL4</pv_name>
+      <x>205</x>
+      <y>25</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <precision>2</precision>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:VolumeCounterL4_RBV</pv_name>
+      <x>310</x>
+      <y>25</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <precision>2</precision>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Delivery Rate L4</text>
+      <x>0</x>
+      <y>50</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Delivery Rate L4 - No description provided</tooltip>
+    </widget>
+    <widget type="textentry" version="3.0.0">
+      <name>TextEntry</name>
+      <pv_name>me18x-ea-spump-01:serial:DeliveryRateL4</pv_name>
+      <x>205</x>
+      <y>50</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <precision>2</precision>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:DeliveryRateL4_RBV</pv_name>
+      <x>310</x>
+      <y>50</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <precision>2</precision>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Mode L4</text>
+      <x>0</x>
+      <y>75</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Mode L4 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:ModeL4</pv_name>
+      <x>205</x>
+      <y>75</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>NotGrouped</item>
+        <item>Grouped</item>
+        <item>Disabled</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:ModeL4_RBV</pv_name>
+      <x>310</x>
+      <y>75</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Pump Direction L4</text>
+      <x>0</x>
+      <y>100</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Pump Direction L4 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:PumpDirectionL4</pv_name>
+      <x>205</x>
+      <y>100</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>Infuse</item>
+        <item>Withdraw</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:PumpDirectionL4_RBV</pv_name>
+      <x>310</x>
+      <y>100</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Rate Units L4</text>
+      <x>0</x>
+      <y>125</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Rate Units L4 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:RateUnitsL4</pv_name>
+      <x>205</x>
+      <y>125</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>PerSecond</item>
+        <item>PerMinute</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:RateUnitsL4_RBV</pv_name>
+      <x>310</x>
+      <y>125</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Pump State L4</text>
+      <x>0</x>
+      <y>150</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Pump State L4 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:PumpStateL4</pv_name>
+      <x>205</x>
+      <y>150</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>Run</item>
+        <item>Halt</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:PumpStateL4_RBV</pv_name>
+      <x>310</x>
+      <y>150</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Beeper L4</text>
+      <x>0</x>
+      <y>175</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Beeper L4 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:BeeperL4</pv_name>
+      <x>205</x>
+      <y>175</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>On</item>
+        <item>Off</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:BeeperL4_RBV</pv_name>
+      <x>310</x>
+      <y>175</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Hold Toggle L4</text>
+      <x>0</x>
+      <y>200</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Hold Toggle L4 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:HoldToggleL4</pv_name>
+      <x>205</x>
+      <y>200</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>Hold</item>
+        <item>Toggle</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:HoldToggleL4_RBV</pv_name>
+      <x>310</x>
+      <y>200</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Microstepping On L4</text>
+      <x>0</x>
+      <y>225</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Microstepping On L4 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:MicrosteppingOnL4</pv_name>
+      <x>205</x>
+      <y>225</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>On</item>
+        <item>Off</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:MicrosteppingOnL4_RBV</pv_name>
+      <x>310</x>
+      <y>225</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Maximum Rate L4</text>
+      <x>0</x>
+      <y>250</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Maximum Rate L4 - No description provided</tooltip>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:MaximumRateL4</pv_name>
+      <x>205</x>
+      <y>250</y>
+      <width>205</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <precision>2</precision>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Step Rate L4</text>
+      <x>0</x>
+      <y>275</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Step Rate L4 - No description provided</tooltip>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:StepRateL4</pv_name>
+      <x>205</x>
+      <y>275</y>
+      <width>205</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <precision>2</precision>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Number Of Steps L4</text>
+      <x>0</x>
+      <y>300</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Number Of Steps L4 - No description provided</tooltip>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:NumberOfStepsL4</pv_name>
+      <x>205</x>
+      <y>300</y>
+      <width>205</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <precision>2</precision>
+    </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label</name>
+      <text>Type L4</text>
+      <x>0</x>
+      <y>325</y>
+      <width>200</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <tooltip>Type L4 - No description provided</tooltip>
+    </widget>
+    <widget type="combo" version="2.0.0">
+      <name>ComboBox</name>
+      <pv_name>me18x-ea-spump-01:serial:TypeL4</pv_name>
+      <x>205</x>
+      <y>325</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="REGULAR" size="14.0">
+      </font>
+      </font>
+      <background_color>
+        <color red="229" green="235" blue="255">
+      </color>
+      </background_color>
+      <items>
+        <item>item 0</item>
+        <item>Item 1</item>
+        <item>Item 2</item>
+      </items>
+      <items>
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+        <item>E</item>
+        <item>F</item>
+        <item>G</item>
+        <item>H</item>
+        <item>I</item>
+        <item>J</item>
+        <item>K</item>
+        <item>L</item>
+        <item>M</item>
+        <item>N</item>
+        <item>O</item>
+        <item>P</item>
+      </items>
+      <items_from_pv>false</items_from_pv>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>TextUpdate</name>
+      <pv_name>me18x-ea-spump-01:serial:TypeL4_RBV</pv_name>
+      <x>310</x>
+      <y>325</y>
+      <width>100</width>
+      <height>20</height>
+      <font>
+        <font family="Cantarell" style="BOLD" size="14.0">
+      </font>
+      </font>
+      <foreground_color>
+        <color red="15" green="23" blue="42">
+      </color>
+      </foreground_color>
+      <background_color>
+        <color red="245" green="247" blue="250">
+      </color>
+      </background_color>
+      <horizontal_alignment>1</horizontal_alignment>
+      <border_color>
+        <color red="203" green="213" blue="225">
+      </color>
+      </border_color>
+      <format>6</format>
+    </widget>
+  </widget>
+</display>

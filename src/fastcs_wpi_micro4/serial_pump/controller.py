@@ -1,4 +1,5 @@
 import asyncio
+from enum import Enum
 
 from fastcs.attributes import AttrR, AttrRW
 from fastcs.connections import (
@@ -7,19 +8,12 @@ from fastcs.connections import (
 )
 from fastcs.controllers import Controller
 
-from fastcs_wpi_micro4.wpi_micro4_controller_command_setting import (
+from fastcs_wpi_micro4.serial_pump.command_setting_io import (
     WpiMicro4ControllerCommandSettingIO,
     WpiMicro4ControllerCommandSettingIORef,
 )
-from fastcs_wpi_micro4.wpi_micro4_controller_query import (
-    WpiMicro4ControllerQueryIO,
-    WpiMicro4ControllerQueryIORef,
-)
-from fastcs_wpi_micro4.wpi_micro4_controller_value_setting import (
-    WpiMicro4ControllerValueSettingIO,
-    WpiMicro4ControllerValueSettingIORef,
-)
-from fastcs_wpi_micro4.wpi_micro4_enums import (
+from fastcs_wpi_micro4.serial_pump.connection import connect
+from fastcs_wpi_micro4.serial_pump.enums import (
     Beeper,
     HoldToggle,
     Microstepping,
@@ -29,7 +23,14 @@ from fastcs_wpi_micro4.wpi_micro4_enums import (
     RateUnits,
     SyringeType,
 )
-from fastcs_wpi_micro4.wpi_micro4_link import connect
+from fastcs_wpi_micro4.serial_pump.query_io import (
+    WpiMicro4ControllerQueryIO,
+    WpiMicro4ControllerQueryIORef,
+)
+from fastcs_wpi_micro4.serial_pump.value_setting_io import (
+    WpiMicro4ControllerValueSettingIO,
+    WpiMicro4ControllerValueSettingIORef,
+)
 
 POLL_PERIOD = 1.0  # seconds between pump state reads while a line runs
 
@@ -50,7 +51,7 @@ class WpiMicro4Controller(Controller):
         )
         self._query_io = WpiMicro4ControllerQueryIO(self.connection, lock, settings)
         super().__init__(ios=[self._value_io, self._command_io, self._query_io])
-        self._watcher: asyncio.Task | None = None
+        self._watcher: asyncio.Task[None] | None = None
 
         self.creat_setting_attributes()
         self.refresh_rate_on_microstepping_change()
@@ -66,23 +67,31 @@ class WpiMicro4Controller(Controller):
             microstepping = getattr(self, f"microstepping_on_l{line}")
             rate = getattr(self, f"delivery_rate_l{line}")
 
-            async def refresh(_value, rate=rate):
+            async def refresh(
+                _value: Enum,
+                rate: AttrRW[float, WpiMicro4ControllerValueSettingIORef] = rate,
+            ) -> None:
                 await self._value_io.update(rate)
                 # FastCS only copies the readback to the setpoint at startup;
                 # the pump changed the setting itself, so show it in both
-                await rate._call_sync_setpoint_callbacks(rate.get())  # noqa: SLF001
+                await rate._call_sync_setpoint_callbacks(  # noqa: SLF001  # pyright: ignore[reportPrivateUsage]
+                    rate.get()
+                )
 
             microstepping.add_on_update_callback(refresh)
 
     def watch_pump_state_while_running(self):
-        """Keep the pump state up to date while any line is running.
+        """Keep state and delivered volume up to date while any line runs.
 
         The pump stops by itself once the volume is delivered, so while any line
-        reports Run all four lines are polled (a grouped run starts several)
-        until every line has stopped. Polling only then keeps the link free.
+        reports Run all four lines' states are polled (a grouped run starts
+        several) and the volume counter of each running line is read, so it
+        updates as the pump delivers. When a line stops its counter is read once
+        more to show the final volume. Polling only while running keeps the
+        link free otherwise.
         """
 
-        async def on_state(value):
+        async def on_state(value: Enum) -> None:
             if value is PumpState.Run and (
                 self._watcher is None or self._watcher.done()
             ):
@@ -97,13 +106,13 @@ class WpiMicro4Controller(Controller):
             any_running = False
             for line in range(1, 5):
                 state = getattr(self, f"pump_state_l{line}")
+                counter = getattr(self, f"volume_counter_l{line}")
                 was_running = state.get() is PumpState.Run
                 await self._command_io.update(state)
-                if state.get() is PumpState.Run:
-                    any_running = True
-                elif was_running:
-                    # Just stopped: show how much was delivered
-                    counter = getattr(self, f"volume_counter_l{line}")
+                running = state.get() is PumpState.Run
+                any_running = any_running or running
+                if running or was_running:
+                    # Delivered so far, or the final volume if it just stopped
                     await self._value_io.update(counter)
                     await counter._call_sync_setpoint_callbacks(counter.get())  # noqa: SLF001
             if not any_running:
@@ -127,7 +136,7 @@ class WpiMicro4Controller(Controller):
         ]
         string_queries = ["M", "D", "U", "G", "1", "3", "6"]
         # drop down choices, in the same order as string_atrr_base_names
-        enum_types = [
+        enum_types: list[type[Enum]] = [
             Mode,
             PumpDirection,
             RateUnits,

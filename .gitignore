@@ -1,7 +1,7 @@
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
-*.pyi
+#*.pyi
 
 # C extensions
 *.so
@@ -72,5 +72,7 @@ lockfiles/
 .ruff_cache/
 
 # bob files
-*.bob
+# .bob files (hand-made and generated screens) are tracked
+
+# devcontainer feature lock file
 .devcontainer/devcontainer-lock.json

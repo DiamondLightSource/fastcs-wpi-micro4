@@ -7,6 +7,7 @@ driver for ever. Every read from the pump goes through here instead.
 
 import asyncio
 from collections.abc import Coroutine
+from typing import Any
 
 from fastcs.connections import IPConnection, IPConnectionSettings
 
@@ -82,10 +83,10 @@ async def query_on_line(
     raise TimeoutError(f"pump did not answer {query} on line {line}")
 
 
-_background_writes: set[asyncio.Task] = set()  # keeps running writes alive
+_background_writes: set[asyncio.Task[None]] = set()  # keeps running writes alive
 
 
-def write_in_background(coro: Coroutine, what: str) -> None:
+def write_in_background(coro: Coroutine[Any, Any, None], what: str) -> None:
     """Run a write to the pump without making the caller wait for it.
 
     FastCS makes setpoint PVs blocking: the IOC only publishes a new setpoint
@@ -96,7 +97,7 @@ def write_in_background(coro: Coroutine, what: str) -> None:
     one at a time and in order, because each one waits for the shared lock.
     """
 
-    async def run():
+    async def run() -> None:
         try:
             await coro
         except Exception as e:

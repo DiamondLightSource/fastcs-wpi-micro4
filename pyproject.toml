@@ -12,7 +12,7 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
 ]
 description = "FastCS support for Micro4 controller of UltraMircoPumpIII syringe pump."
-dependencies = ["fastcs", "softioc", "pvi"] # Add project dependencies here, e.g. ["click", "numpy"]
+dependencies = ["fastcs[epics]==0.15.0", "softioc", "pvi", "pyserial-asyncio"]
 dynamic = ["version"]
 license.file = "LICENSE"
 readme = "README.md"
@@ -53,6 +53,7 @@ version_file = "src/fastcs_wpi_micro4/_version.py"
 [tool.pyright]
 typeCheckingMode = "strict"
 reportMissingImports = false # Ignore missing stubs in imported modules
+reportMissingTypeStubs = false # fastcs ships no py.typed; its source is read instead
 
 [tool.pytest.ini_options]
 # Run pytest with all our checkers, and don't spam us with massive tracebacks on error

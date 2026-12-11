@@ -13,7 +13,7 @@ class Mode(Enum):
     Disabled = "D"
 
     @classmethod
-    def _missing_(cls, value):
+    def _missing_(cls, value: object):
         # ?M reports grouped as "G" although the command is "P", and the
         # pump answers "P;" with "PO"
         if value in {"G", "O"}:
@@ -21,8 +21,25 @@ class Mode(Enum):
         return None
 
 
-# Syringe types are the letters A to P
-SyringeType = Enum("SyringeType", {c: c for c in "ABCDEFGHIJKLMNOP"})
+class SyringeType(Enum):
+    """Syringe types are the letters A to P."""
+
+    A = "A"
+    B = "B"
+    C = "C"
+    D = "D"
+    E = "E"
+    F = "F"
+    G = "G"
+    H = "H"
+    I = "I"  # noqa: E741
+    J = "J"
+    K = "K"
+    L = "L"
+    M = "M"
+    N = "N"
+    O = "O"  # noqa: E741
+    P = "P"
 
 
 class PumpDirection(Enum):
@@ -40,9 +57,9 @@ class PumpState(Enum):
     Halt = "H"
 
     @classmethod
-    def _missing_(cls, value):
+    def _missing_(cls, value: object):
         # ?G reports "R" while running and "S" when stopped
-        return {"R": cls.Run, "S": cls.Halt}.get(value)
+        return {"R": cls.Run, "S": cls.Halt}.get(str(value))
 
 
 class _OnOffSetting(Enum):
@@ -52,7 +69,7 @@ class _OnOffSetting(Enum):
     """
 
     @classmethod
-    def _missing_(cls, value):
+    def _missing_(cls, value: object):
         if isinstance(value, str):
             answer = value.strip().lower()
             members = list(cls)
@@ -74,9 +91,9 @@ class HoldToggle(Enum):
     Toggle = "4"
 
     @classmethod
-    def _missing_(cls, value):
+    def _missing_(cls, value: object):
         # ?3 reports "H" for hold and "T" for toggle (not true/false)
-        return {"H": cls.Hold, "T": cls.Toggle}.get(value)
+        return {"H": cls.Hold, "T": cls.Toggle}.get(str(value))
 
 
 class Microstepping(_OnOffSetting):

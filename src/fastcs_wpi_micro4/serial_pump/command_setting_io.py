@@ -1,7 +1,7 @@
 import asyncio
 from dataclasses import KW_ONLY, dataclass
 from enum import Enum
-from typing import TypeVar
+from typing import Any
 
 from fastcs.attributes import AttributeIO, AttributeIORef, AttrR, AttrW
 from fastcs.connections import (
@@ -10,15 +10,15 @@ from fastcs.connections import (
 from fastcs.connections.ip_connection import IPConnectionSettings
 from fastcs.util import ONCE
 
-from fastcs_wpi_micro4.wpi_micro4_enums import parse_setting
-from fastcs_wpi_micro4.wpi_micro4_link import (
+from fastcs_wpi_micro4.serial_pump.connection import (
     query_on_line,
     reconnect,
     send_query,
     write_in_background,
 )
+from fastcs_wpi_micro4.serial_pump.enums import parse_setting
 
-NumberT = TypeVar("NumberT", int, float, str)
+NumberT = Any  # float or an enum, depending on the attribute
 
 
 @dataclass
@@ -75,6 +75,7 @@ class WpiMicro4ControllerCommandSettingIO(
         if len(v) > 1:
             print(r, " val only:", v[1])
             try:
+                assert isinstance(attr, AttrR)
                 await attr.update(parse_setting(attr.dtype, v[1]))
             except ValueError:
                 print(f"unexpected reply to {command} : {r!r}")
