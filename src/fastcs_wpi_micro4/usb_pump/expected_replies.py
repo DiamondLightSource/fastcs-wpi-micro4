@@ -12,3 +12,9 @@
 "?E>Delivered Volume\n\r>OK\n\r"
 
 "?S>Type A, 10.0uL, 60.0\n\r>OK\n\r"
+
+# Recorded from the real pump on 2026-12-16: no echo of the query, and a ">"
+# prompt after every "OK" that the driver sees at the start of the next reply
+">Target Volume = 2000.0nL \n\rOK\n\r"
+"Direction: Withdraw\n\r>OK\n\r"
+"Type 8, 100.0uL, 60.0\n\r>OK\n\r"

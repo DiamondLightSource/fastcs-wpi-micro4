@@ -1,23 +1,28 @@
 """Turning the newer pump's text replies into values.
 
-Replies echo the query, then give the answer after a ``>`` and end with
-``OK``, e.g. (more in ``expected_replies.py``)::
+Replies give the answer and end with ``OK``. Text replies have a ``>``
+prompt before the ``OK``, and the pump sends another ``>`` after it, which
+the driver (reading only up to ``OK\\n\\r``) sees at the start of the next
+reply. Some recordings also echo the query first. E.g. (more in
+``expected_replies.py``)::
 
-    ?V>Target Volume = 200.6nL \\n\\rOK\\n\\r
-    ?D>Direction: Withdraw\\n\\r>OK\\n\\r
+    >Target Volume = 2000.0nL \\n\\rOK\\n\\r
+    Direction: Withdraw\\n\\r>OK\\n\\r
     ?S>Type A, 10.0uL, 60.0\\n\\r>OK\\n\\r
+
+so the parsing must not depend on where, or whether, a ``>`` appears.
 """
 
 import re
 
 _NUMBER = re.compile(r"[-+]?\d*\.?\d+")
+_ECHO = re.compile(r"^\?[A-Z]")  # an echoed query, e.g. ``?V``
 
 
 def reply_text(response: str) -> str:
     """The answer in a reply: ``Target Volume = 200.6nL``, ``Direction: Withdraw``."""
-    text = response.split(">", 1)[1] if ">" in response else response
-    text = text.rsplit("OK", 1)[0]
-    return text.replace(">", "").strip()
+    text = response.rsplit("OK", 1)[0].replace(">", "").strip()
+    return _ECHO.sub("", text).strip()
 
 
 def reply_value(response: str) -> str:

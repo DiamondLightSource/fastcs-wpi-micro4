@@ -63,6 +63,79 @@ def test_usb_syringe():
     assert (volume, length) == ("10.0uL", "60.0")
 
 
+# Recorded from the real USB pump (2026-12-16): no echo of the query. The
+# ">" sent after each "OK" may or may not reach the start of the next reply.
+REAL_REPLIES = [
+    "Target Volume = 2000.0nL \n\rOK\n\r",
+    "Rate = 100000.0 \n\rOK\n\r",
+    "Volume Counter = -99999.9nL \n\rOK\n\r",
+    "Direction: Withdraw\n\r>OK\n\r",
+    "Motor State: Stopped\n\r>OK\n\r",
+    "Rate Units: nL/Min\n\r>OK\n\r",
+    "Mode: Non-Grouped\n\r>OK\n\r",
+    "Smooth Drive\n\r>OK\n\r",
+    "Delivered Volume\n\r>OK\n\r",
+    "Type 8, 100.0uL, 60.0\n\r>OK\n\r",
+]
+REAL_TEXTS = [
+    "Target Volume = 2000.0nL",
+    "Rate = 100000.0",
+    "Volume Counter = -99999.9nL",
+    "Direction: Withdraw",
+    "Motor State: Stopped",
+    "Rate Units: nL/Min",
+    "Mode: Non-Grouped",
+    "Smooth Drive",
+    "Delivered Volume",
+    "Type 8, 100.0uL, 60.0",
+]
+
+
+@pytest.mark.parametrize("prefix", ["", ">"], ids=["no-prompt", "stale-prompt"])
+@pytest.mark.parametrize(
+    "response, expected", list(zip(REAL_REPLIES, REAL_TEXTS, strict=True))
+)
+def test_usb_real_pump_reply_text(prefix: str, response: str, expected: str):
+    assert reply_text(prefix + response) == expected
+
+
+@pytest.mark.parametrize("prefix", ["", ">"], ids=["no-prompt", "stale-prompt"])
+@pytest.mark.parametrize(
+    "response, expected",
+    [
+        (REAL_REPLIES[0], 2000.0),
+        (REAL_REPLIES[1], 100000.0),
+        (REAL_REPLIES[2], -99999.9),
+    ],
+)
+def test_usb_real_pump_numbers(prefix: str, response: str, expected: float):
+    assert reply_number(prefix + response) == expected
+
+
+@pytest.mark.parametrize("prefix", ["", ">"], ids=["no-prompt", "stale-prompt"])
+@pytest.mark.parametrize(
+    "response, dtype, expected",
+    [
+        (REAL_REPLIES[3], usb_enums.PumpDirection, "Withdraw"),
+        (REAL_REPLIES[4], usb_enums.PumpState, "Stop"),
+        (REAL_REPLIES[5], usb_enums.RateUnits, "nL/Min"),
+        (REAL_REPLIES[6], usb_enums.Mode, "Non-Grouped"),
+        (REAL_REPLIES[7], usb_enums.MotorDrive, "Smooth Drive"),
+        (REAL_REPLIES[8], usb_enums.VolumeCounterMode, "Delivered Volume"),
+    ],
+)
+def test_usb_real_pump_settings(prefix: str, response: str, dtype: type, expected: str):
+    value = reply_value(prefix + response)
+    assert usb_enums.parse_setting(dtype, value).name == expected
+
+
+@pytest.mark.parametrize("prefix", ["", ">"], ids=["no-prompt", "stale-prompt"])
+def test_usb_real_pump_syringe(prefix: str):
+    name, volume, length = reply_syringe(prefix + REAL_REPLIES[9])
+    assert usb_enums.parse_setting(usb_enums.SyringeType, name).value == "8"
+    assert (volume, length) == ("100.0uL", "60.0")
+
+
 def test_usb_unknown_reply_is_an_error():
     with pytest.raises(ValueError):
         usb_enums.parse_setting(usb_enums.PumpDirection, "Sideways")

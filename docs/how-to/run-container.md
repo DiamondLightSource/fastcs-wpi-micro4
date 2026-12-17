@@ -117,9 +117,6 @@ podman run ... -v ./opi:/epics/opi IMAGE usb-ioc me18x-ea-spump-01:usb ...
 
 This gives e.g. `opi/me18x-ea-spump-01:usb.bob` and `opi/index.bob`.
 
-For the USB pump there is also a hand-made screen, `wpi_micro4_custom.bob` in
-the repository. Open it with the macro `P` set to the PV prefix, e.g.
-`P=me18x-ea-spump-01:usb`.
 
 ## Troubleshooting
 
