@@ -72,4 +72,7 @@ lockfiles/
 .ruff_cache/
 
 # bob files
-#*.bob
+# .bob files (hand-made and generated screens) are tracked
+
+# devcontainer feature lock file
+.devcontainer/devcontainer-lock.json

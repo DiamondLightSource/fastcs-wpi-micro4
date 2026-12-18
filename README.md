@@ -27,12 +27,19 @@ from fastcs_wpi_micro4 import __version__
 print(f"Hello fastcs_wpi_micro4 {__version__}")
 ```
 
-Or if it is a commandline tool then you might put some example commands here:
+The IOC supports two versions of the Micro4 pump: UMP3 and UMP3T-1, each with its own command:
 
 ```
-python -m fastcs_wpi_micro4 --version
+# older pump (UMP3): RS-232 through a terminal server
+fastcs-wpi-micro4 serial-ioc me18x-ea-spump-01:serial --ip 192.168.1.6 --port 7004
+
+# newer pump (UMP3T-1): USB serial
+fastcs-wpi-micro4 usb-ioc me18x-ea-spump-01:usb --device /dev/ttyUSB0
 ```
 
 <!-- README only content. Anything below this line won't be included in index.md -->
+
+To run them in a container with podman, see
+[Run the IOC in a container](docs/how-to/run-container.md).
 
 See https://diamondlightsource.github.io/fastcs-wpi-micro4 for more detailed documentation.
