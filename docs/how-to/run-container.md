@@ -181,12 +181,8 @@ The generated screen lands in
 `opi/auto-generated/me18x-ea-spump-01/`, e.g. `me18x-ea-spump-01.bob`.
 Open it in Phoebus by its full path.
 
-For the USB pump there is also a hand-made screen, `wpi_micro4_custom.bob`
-in this repository. Copy it into the services repository's `opi/` folder
-(which is kept in git) and open it with the macro `P` set to the PV prefix:
-
 ```bash
-phoebus -resource "file:$PWD/opi/wpi_micro4_custom.bob?P=me18x-ea-spump-01"
+phoebus.sh -resource "file:$PWD/opi/auto-generated/me18x-ea-spump-01/me18x-ea-spump-01.bob?P=me18x-ea-spump-01"
 ```
 
 ## Troubleshooting
